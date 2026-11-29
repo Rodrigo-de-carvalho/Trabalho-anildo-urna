@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Urna Cidadã</title>
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+  <header class="topo">
+    <h1>Urna Cidadã</h1>
+    <p id="titulo-eleicao">Simulação educativa do voto eletrônico</p>
+    <nav><a href="apuracao.html">Apuração (mesário)</a></nav>
+  </header>
+
+  <main class="urna">
+    <section id="tela" class="tela" aria-live="polite"></section>
+    <section class="teclado" aria-label="Teclado da urna">
+      <div class="marca">JUSTIÇA ELEITORAL · SIMULAÇÃO</div>
+      <div class="numeros">
+        <button data-tecla="1">1</button><button data-tecla="2">2</button><button data-tecla="3">3</button>
+        <button data-tecla="4">4</button><button data-tecla="5">5</button><button data-tecla="6">6</button>
+        <button data-tecla="7">7</button><button data-tecla="8">8</button><button data-tecla="9">9</button>
+        <button data-tecla="0" class="zero">0</button>
+      </div>
+      <div class="acoes">
+        <button data-tecla="BRANCO" class="branco">BRANCO</button>
+        <button data-tecla="CORRIGE" class="corrige">CORRIGE</button>
+        <button data-tecla="CONFIRMA" class="confirma">CONFIRMA</button>
+      </div>
+    </section>
+  </main>
+
+  <p class="dica">Teclado do computador: números, <kbd>Enter</kbd> = CONFIRMA, <kbd>Backspace</kbd> = CORRIGE, <kbd>B</kbd> = BRANCO.
+    Partidos e candidatos são fictícios; a atividade é apartidária.</p>
+  <footer id="status" class="status">Conectando ao Firebase...</footer>
+
+  <script type="module" src="js/urna.js"></script>
+</body>
+</html>

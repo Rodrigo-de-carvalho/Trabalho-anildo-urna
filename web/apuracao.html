@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Apuração · Urna Cidadã</title>
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+  <header class="topo">
+    <h1>Apuração · Boletim de Urna</h1>
+    <p>Votos gravados no Firebase (Cloud Firestore) pela urna web e pela urna Java</p>
+    <nav><a href="index.html">Voltar para a urna</a></nav>
+  </header>
+
+  <main class="apuracao">
+    <form id="form-senha" class="bloco">
+      <label for="senha">Senha do mesário</label>
+      <input id="senha" type="password" inputmode="numeric" autocomplete="off">
+      <button type="submit">Ver apuração</button>
+      <p id="erro-senha" class="erro"></p>
+    </form>
+    <div id="resultado"></div>
+    <p id="atualizado" class="dica"></p>
+  </main>
+
+  <script type="module" src="js/apuracao.js"></script>
+</body>
+</html>

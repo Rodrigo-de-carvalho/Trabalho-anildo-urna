@@ -54,6 +54,26 @@ Menu **Ajuda**: *Como votar*, lista de candidatos fictícios e *Sobre*.
 
 Se a internet da escola cair durante a oficina, o voto é gravado no arquivo local e um aviso aparece na barra de status; a apuração soma os votos da nuvem e da reserva.
 
+### Versão web (Vercel) no mesmo Firebase
+
+A pasta [`web/`](web/) tem uma versão da urna para o navegador, com as mesmas regras da urna Java, que grava no **mesmo Cloud Firestore** (projeto `urna-cidada-4bd91`, coleção `votos`, documentos anônimos `{cargo, tipo, numero}`). Assim a apuração soma os votos das duas urnas.
+
+- `web/index.html`: a urna (teclado na tela ou no computador: números, `Enter` = CONFIRMA, `Backspace` = CORRIGE, `B` = BRANCO).
+- `web/apuracao.html`: boletim de urna em tempo real (senha do mesário padrão `1234`, só para a oficina).
+- Sem internet, os votos ficam guardados no navegador e são enviados quando a conexão volta.
+
+**Rodar no computador (servidor local):**
+
+```bash
+cd web
+python -m http.server 5500
+# abrir http://localhost:5500
+```
+
+**Publicar na Vercel:** *Add New → Project → Import* do repositório `Trabalho-anildo-urna`, com **Root Directory = `web`** e **Framework Preset = Other** (não há build). Cada push na `main` gera um novo deploy.
+
+**Segurança:** a configuração do app Web do Firebase em `web/js/banco.js` é pública por natureza; quem protege os dados são as regras do Firestore (arquivo [`firestore.rules`](firestore.rules), já publicado no console): qualquer pessoa pode registrar um voto válido e ler a apuração, mas ninguém pode alterar ou apagar votos pela web. O *Zerar urna* da versão Java usa a conta de serviço, que não passa por essas regras.
+
 ### Trocando a eleição
 
 Os cargos, partidos e candidatos ficam em [`src/main/resources/eleicao-padrao.json`](src/main/resources/eleicao-padrao.json). Para usar outra lista sem recompilar, crie um JSON no mesmo formato e aponte `eleicao.arquivo` no `urna.properties`. O programa valida a quantidade de dígitos e se o número do candidato começa pelo número do partido.

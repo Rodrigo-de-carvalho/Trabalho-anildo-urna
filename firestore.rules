@@ -1,0 +1,19 @@
+rules_version = '2';
+
+// Urna Cidadã: votos anônimos {cargo, tipo, numero}.
+// A web pode registrar votos e ler a apuração, mas nunca alterar nem apagar.
+// O "Zerar urna" do programa Java usa a conta de serviço (Admin SDK), que não passa por estas regras.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /votos/{votoId} {
+      allow read: if true;
+      allow create: if request.resource.data.keys().hasOnly(['cargo', 'tipo', 'numero'])
+                    && request.resource.data.keys().hasAll(['cargo', 'tipo', 'numero'])
+                    && request.resource.data.cargo in ['Vereador', 'Prefeito']
+                    && request.resource.data.tipo in ['NOMINAL', 'LEGENDA', 'BRANCO', 'NULO']
+                    && request.resource.data.numero is string
+                    && request.resource.data.numero.matches('^[0-9]{0,5}$');
+      allow update, delete: if false;
+    }
+  }
+}
